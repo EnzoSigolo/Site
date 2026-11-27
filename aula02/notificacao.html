@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Receba novidades - TribeBound</title>
+    <link rel="stylesheet" href="notificacao.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Fique por dentro de TribeBound</h1>
+        <p>Escolha onde você deseja receber novidades sobre o jogo:</p>
+        <select id="tipoNotificacao" onchange="mostrarFormulario()">
+            <option value="">Selecione uma opção</option>
+            <option value="email">E-mail</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="sms">SMS</option>
+            <option value="discord">Discord</option>
+        </select>
+        <div id="formulario"></div>
+    </div>
+    <script>
+        function mostrarFormulario() {
+
+            const tipo = document.getElementById("tipoNotificacao").value;
+            const formulario = document.getElementById("formulario");
+
+            if (tipo === "email") {
+
+                formulario.innerHTML = `
+                    <h2>Notificação por E-mail</h2>
+                    <label>Digite seu e-mail:</label>
+                    <input type="email" placeholder="seuemail@email.com">
+
+                    <button onclick="window.location.href='pInicial.html'">Confirmar</button>
+                `;
+
+            } else if (tipo === "whatsapp") {
+
+                formulario.innerHTML = `
+                    <h2>Notificação por WhatsApp</h2>
+                    <label>Digite seu número:</label>
+                    <input type="tel" placeholder="(11) 99999-9999">
+
+                    <button onclick="window.location.href='pInicial.html'">Confirmar</button>
+                `;
+
+            } else if (tipo === "sms") {
+
+                formulario.innerHTML = `
+                    <h2>Notificação por SMS</h2>
+                    <label>Digite seu número:</label>
+                    <input type="tel" placeholder="(99) 99999-9999">
+
+                    <button onclick="window.location.href='pInicial.html'">Confirmar</button>
+                `;
+
+            } else if (tipo === "discord") {
+
+                formulario.innerHTML = `
+                    <h2>Notificação pelo Discord</h2>
+                    <label>Digite seu usuário:</label>
+                    <input type="text" placeholder="Ex: usuario123">
+
+                    <button onclick="window.location.href='pInicial.html'">Confirmar</button>
+                `;
+
+            } else {
+
+                formulario.innerHTML = "";
+
+            }
+        }
+    </script>
+</body>
+
+</html>

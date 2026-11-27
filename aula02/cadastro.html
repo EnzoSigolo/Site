@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro - TribeBound</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0f1d;
+            color: white;
+            font-family: sans-serif;
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-cadastro {
+            background-color: #111827;
+            width: 100%;
+            max-width: 500px;
+            padding: 45px;
+            border-radius: 15px;
+            text-align: center;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        p {
+            color: #a0aec0;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            color: #d1d5db;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+
+            background-color: #1f2937;
+            color: white;
+
+            border: 1px solid #374151;
+            border-radius: 8px;
+
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: #9ca3af;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #a0aec0;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 5px;
+
+            background-color: #ffffff;
+            color: #0a0f1d;
+
+            border: none;
+            border-radius: 8px;
+
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #d1d5db;
+        }
+
+        @media (max-width: 600px) {
+            .card-cadastro {
+                width: 90%;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card-cadastro">
+
+        <h1>Cadastre-se no nosso site!</h1>
+
+        <p>Crie sua conta na TribeBound.</p>
+
+        <label for="email">E-mail</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Digite seu e-mail"
+        >
+
+        <label for="senha">Senha</label>
+        <input
+            type="password"
+            id="senha"
+            placeholder="Digite sua senha"
+        >
+
+        <button onclick="cadastrar()">Cadastrar</button>
+
+    </div>
+
+    <script>
+        function cadastrar() {
+            let email = document.getElementById("email").value;
+            let senha = document.getElementById("senha").value;
+
+            if (email.trim() === "" || senha.trim() === "") {
+                alert("Por favor, preencha todos os campos para se cadastrar!");
+            } else {
+                alert("Cadastro realizado com sucesso!");
+
+                window.location.href = "login.html";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
